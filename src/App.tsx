@@ -1,13 +1,16 @@
 import React from 'react';
-// import logo from './logo.svg';
+import { TodoList } from './components/TodoList';
 import './App.scss';
 
 function App() {
   return (
-    <div className="App">
+     <div className="App">
       <header className="App-header">
-       <h1>Здесь будет Todo</h1>
+        <h1>Менеджер задач</h1>
       </header>
+      <main>
+        <TodoList />
+      </main>
     </div>
   );
 }

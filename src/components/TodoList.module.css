@@ -1,0 +1,23 @@
+.todo-list {
+  padding: 16px;
+  background: #bbb6b6;
+  border-radius: 8px;
+  color: #000000;
+}
+.todo-list h2 {
+  margin-bottom: 12px;
+}
+.todo-list ul {
+  list-style: none;
+  padding: 0;
+}
+.todo-list ul li {
+  width: 500px;
+  height: 40px;
+  padding: 6px 0;
+  border-bottom: 1px solid #ddd;
+}
+.todo-list ul .todoComplete {
+  text-decoration: line-through;
+  color: green;
+}/*# sourceMappingURL=TodoList.module.css.map */
