@@ -20,6 +20,17 @@ export const todoApi = {
     
     return await response.json();
   },
+
+   async create(todo: Omit<Todo, "id">): Promise<Todo> {
+    const response = await fetch(`${API_BASE}/api/todoitems`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(todo),
+    });
+    if (!response.ok) throw new Error("Ошибка при добавлении задачи");
+    return await response.json();
+  },
+  
   
   // Здесь позже добавьте методы для создания, обновления и удаления задач
 };
