@@ -32,7 +32,6 @@ export const TodoList: React.FC = () => {
 
     try {
       const created = await todoApi.create({
-        Id: 0,
         content: newTask,
         isComplete: false,
       });
@@ -44,6 +43,24 @@ export const TodoList: React.FC = () => {
     }
   };
 
+  const handleDelete = async (id: number) => {
+    try {
+      const wasDeleted = await todoApi.delete(id);
+
+      if (wasDeleted) {
+        // Удаляем задачу из состояния
+        setTodos(todos.filter(todo => todo.id !== id));
+      } else {
+        console.log("Задача не найдена, возможно уже удалена");
+        // Можно обновить список, чтобы убрать несуществующие задачи
+        const updatedTodos = await todoApi.getAll();
+        setTodos(updatedTodos);
+      }
+    } catch (error) {
+      console.error("Ошибка удаления:", error);
+      setError("Не удалось удалить задачу");
+    }
+  }
   if (loading) return <div>Загрузка задач...</div>;
   if (error) return <div>Ошибка: {error}</div>;
 
@@ -67,13 +84,15 @@ export const TodoList: React.FC = () => {
         <ul>
           {todos.map(todo => (
             <li
-              key={todo.Id}
+              key={todo.id}
               className={todo.isComplete ? styles.todoComplete : styles.todoPending}
             >
-              <span>{todo.content}</span>
-              <span className="status">
-                {todo.isComplete ? '✅ Выполнено' : '⏳ В процессе'}
-              </span>
+              {/* <span className="status">
+                
+              </span> */}
+              <span>{todo.isComplete ? '✅' : '⏳'}{todo.content}</span>
+              <button onClick={() => handleDelete(todo.id)}>Удалить</button>
+
             </li>
           ))}
         </ul>
