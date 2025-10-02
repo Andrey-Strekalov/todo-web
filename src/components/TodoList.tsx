@@ -43,6 +43,19 @@ export const TodoList: React.FC = () => {
     }
   };
 
+  const handleToggleStatus = async (id: number) => {
+    try {
+      const updatedTodo = await todoApi.toggleStatus(id);
+      // Обновляем задачу в состоянии
+      setTodos(todos.map(todo =>
+        todo.id === id ? updatedTodo : todo
+      ));
+    } catch (error) {
+      console.error("Ошибка при изменении статуса:", error);
+      setError("Не удалось изменить статус задачи");
+    }
+  };
+
   const handleDelete = async (id: number) => {
     try {
       const wasDeleted = await todoApi.delete(id);
@@ -85,12 +98,17 @@ export const TodoList: React.FC = () => {
           {todos.map(todo => (
             <li
               key={todo.id}
-              className={todo.isComplete ? styles.todoComplete : styles.todoPending}
+
             >
-              {/* <span className="status">
+              <div className={todo.isComplete ? styles.todoComplete : styles.todoPending}>
+                <input
+                  type="checkbox"
+                  checked={todo.isComplete}
+                  onChange={() => handleToggleStatus(todo.id)}
                 
-              </span> */}
-              <span>{todo.isComplete ? '✅' : '⏳'}{todo.content}</span>
+                />
+                {todo.content}
+              </div>
               <button onClick={() => handleDelete(todo.id)}>Удалить</button>
 
             </li>

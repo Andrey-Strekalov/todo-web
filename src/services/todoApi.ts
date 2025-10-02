@@ -48,6 +48,20 @@ export const todoApi = {
     }
 
     return true; // Успешное удаление
+  },
+
+  // Метод для переключения статуса задачи
+  async toggleStatus(id: number): Promise<Todo> {
+    const response = await fetch(`${API_BASE}/api/todoitems/${id}/toggle-status`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+    });
+
+    if (!response.ok) {
+      throw new Error("Ошибка при изменении статуса задачи");
+    }
+
+    return await response.json();
   }
 
 
