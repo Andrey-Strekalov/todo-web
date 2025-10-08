@@ -1,16 +1,26 @@
 import React, { useEffect, useState } from 'react';
 import { Todo, todoApi } from '../services/todoApi';
 import styles from './TodoList.module.scss';
+import { TodoFilter } from './TodoFilter';
 
 export const TodoList: React.FC = () => {
   const [todos, setTodos] = useState<Todo[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  // Загрузка фильтра из localStorage при инициализации
+  const [filter, setFilter] = useState<'all' | 'active' | 'completed'>(() => {
+    const savedFilter = localStorage.getItem('todoFilter');
+    return (savedFilter as 'all' | 'active' | 'completed') || 'all';
+  });
 
   // Для новой задачи
   const [newTask, setNewTask] = useState<string>("");
 
   useEffect(() => {
+    localStorage.setItem('todoFilter', filter);
+  }, [filter]);
+
+   useEffect(() => {
     const loadTodos = async () => {
       try {
         setLoading(true);
@@ -74,6 +84,23 @@ export const TodoList: React.FC = () => {
       setError("Не удалось удалить задачу");
     }
   }
+
+  // Функция фильтрации задач
+  const getFilteredTodos = (): Todo[] => {
+    switch (filter) {
+      case 'active':
+        return todos.filter(todo => !todo.isComplete);
+      case 'completed':
+        return todos.filter(todo => todo.isComplete);
+      case 'all':
+      default:
+        return todos;
+    }
+  };
+
+  const filteredTodos = getFilteredTodos();
+
+
   if (loading) return <div>Загрузка задач...</div>;
   if (error) return <div>Ошибка: {error}</div>;
 
@@ -89,32 +116,39 @@ export const TodoList: React.FC = () => {
         />
         <button type="submit">Добавить</button>
       </form>
+      <TodoFilter
+        currentFilter={filter}
+        onFilterChange={setFilter}
+        todos={todos}
+      />
 
-      {/* Список */}
-      {todos.length === 0 ? (
-        <p>Задач пока нет</p>
+      {filteredTodos.length === 0 ? (
+        <p className={styles.emptyMessage}>
+          {filter === 'all' && 'Задач пока нет'}
+          {filter === 'active' && 'Нет активных задач'}
+          {filter === 'completed' && 'Нет выполненных задач'}
+        </p>
       ) : (
-        <ul>
-          {todos.map(todo => (
-            <li
-              key={todo.id}
+        <ul className={styles.todoItems}>
+          {filteredTodos.map(todo => (
+            <li key={todo.id} className={styles.todoItem}>
 
-            >
               <div className={todo.isComplete ? styles.todoComplete : styles.todoPending}>
                 <input
                   type="checkbox"
                   checked={todo.isComplete}
                   onChange={() => handleToggleStatus(todo.id)}
-                
+
                 />
                 {todo.content}
               </div>
               <button onClick={() => handleDelete(todo.id)}>Удалить</button>
-
             </li>
           ))}
         </ul>
       )}
+
+
     </div>
   );
 };

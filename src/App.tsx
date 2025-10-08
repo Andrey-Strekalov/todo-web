@@ -8,7 +8,7 @@ function App() {
       <header className="App-header">
         <h1>Менеджер задач</h1>
       </header>
-      <main>
+      <main >
         <TodoList />
       </main>
     </div>

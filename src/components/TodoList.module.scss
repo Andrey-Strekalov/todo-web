@@ -8,19 +8,11 @@
   max-width: 90%;
   margin: 0 auto;
 
-
-  h2 {
-    margin-bottom: 16px;
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: #f1f1f1;
-  }
-
   // --- форма добавления ---
   .todoForm {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 20px;
+    margin-bottom: 7px;
     gap: 10px;
 
     input {
@@ -49,19 +41,47 @@
       font-weight: 600;
       color: #d2d3d5;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.1s ease;
 
       &:hover {
-        background: #546976;
+        color: #2d3138;
+        background: #a2a6a771;
+        transition: all 0.2s ease;
+
       }
     }
   }
 
+
   // --- список задач ---
+  ul::-webkit-scrollbar {
+    display: none;
+  }
+
   ul {
+    display: block;
     list-style: none;
     padding: 0;
     margin: 0;
+    max-height: 355px;
+    overflow-y: auto;
+
+    // &::after {
+    //   display: block;
+    //   content: "";
+    //   // background-color: #ffffff43;
+    //   background-image: url("/imgs/scroll-icon.png");
+    //   background-size: contain;
+    //   position: absolute;
+    //   top: 267px;
+    //   right: 11px;
+    //   width: 18px;
+    //   height: 40px;
+    //   // background: ;
+
+     
+    // }
+
 
     li {
       min-height: 37px;
@@ -101,7 +121,8 @@
         }
 
         input:checked {
-          background-color: rgb(122 122 122);;
+          background-color: rgb(122 122 122);
+          ;
           border: none;
         }
 
@@ -131,7 +152,7 @@
     .todoComplete {
       text-decoration: line-through;
       color: #7a7a7a;
-      ;
+
 
     }
 
