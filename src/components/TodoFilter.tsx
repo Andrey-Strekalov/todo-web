@@ -5,18 +5,20 @@ interface TodoFilterProps {
     currentFilter: 'all' | 'active' | 'completed';
     onFilterChange: (filter: 'all' | 'active' | 'completed') => void;
     todos: Array<{ isComplete: boolean }>;
+    onDeleteCompleted: () => void;
 }
 
 export const TodoFilter: React.FC<TodoFilterProps> = ({
     currentFilter,
     onFilterChange,
-    todos
+    todos,
+    onDeleteCompleted,
 }) => {
     const activeCount = todos.filter(todo => !todo.isComplete).length;
     const completedCount = todos.filter(todo => todo.isComplete).length;
-
+    const hasCompletedTodos = completedCount > 0;
     return (
-        <div className={styles.filterContainer}>
+        <div className={styles['filter-container']}>
 
             {/* Кнопки фильтрации */}
             <div className={styles['filters-block']}>
@@ -38,7 +40,14 @@ export const TodoFilter: React.FC<TodoFilterProps> = ({
                 >
                     Completed {completedCount}
                 </button>
+
             </div>
+            {/* Кнопка удаления выполненных */}
+            {hasCompletedTodos && (
+                <button className={styles['clear-completed']} onClick={onDeleteCompleted}>Clear completed</button>
+            )}
+
+           
         </div>
     );
 };

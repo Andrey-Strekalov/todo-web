@@ -1,5 +1,6 @@
 import { error } from "console";
 
+
 const API_BASE = 'https://localhost:7096'; // URL вашего бэкенда
 
 // Интерфейс для типизации данных Todo
@@ -48,6 +49,18 @@ export const todoApi = {
     }
 
     return true; // Успешное удаление
+  },
+
+  async deleteCompleted(): Promise<{ message: string; deletedCount: number }> {
+    const response = await fetch(`${API_BASE}/api/todoItems/completed`, {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'aplication/json' },
+    });
+
+    if (!response.ok) {
+      throw new Error('Ошибка при удалении выполненных задач')
+    }
+    return await response.json();
   },
 
   // Метод для переключения статуса задачи

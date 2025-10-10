@@ -20,7 +20,7 @@ export const TodoList: React.FC = () => {
     localStorage.setItem('todoFilter', filter);
   }, [filter]);
 
-   useEffect(() => {
+  useEffect(() => {
     const loadTodos = async () => {
       try {
         setLoading(true);
@@ -85,6 +85,26 @@ export const TodoList: React.FC = () => {
     }
   }
 
+  const handleDeleteCompleted = async () => {
+    if (!window.confirm('Удалить все выполненные задачи?')) {
+      return;
+    }
+
+    try {
+      const result = await todoApi.deleteCompleted();
+
+      // Обновляем состояние - убираем выполненные задачи
+      setTodos(prevTodos => prevTodos.filter(todo => !todo.isComplete));
+
+      // Показываем уведомление
+      alert(result.message);
+
+    } catch (error) {
+      console.error('Ошибка при удалении выполненных задач:', error);
+      setError('Не удалось удалить выполненные задачи');
+    }
+  };
+
   // Функция фильтрации задач
   const getFilteredTodos = (): Todo[] => {
     switch (filter) {
@@ -120,6 +140,7 @@ export const TodoList: React.FC = () => {
         currentFilter={filter}
         onFilterChange={setFilter}
         todos={todos}
+        onDeleteCompleted={handleDeleteCompleted}
       />
 
       {filteredTodos.length === 0 ? (
