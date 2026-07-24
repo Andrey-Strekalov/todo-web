@@ -1,6 +1,7 @@
 .App {
   text-align: center;
-
+  // overflow-y: scroll;
+  // box-sizing: content-box;
   background-color: #282c34;
   min-height: 100vh;
   display: flex;
@@ -9,8 +10,15 @@
   justify-content: center;
 
   .App-header {
+    position: fixed;
+    top: 10px;
 
     font-size: calc(10px + 2vmin);
     color: white;
+  }
+
+  main {
+    position: fixed;
+    top: 135px;
   }
 }
